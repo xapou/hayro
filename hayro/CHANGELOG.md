@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Added
+
+- `RenderSettings::widen_thin_strokes`, which can be turned off to paint strokes thinner than a pixel
+  at their own width.
+
 ## [0.10.0] - 2026-12-07
 
 This release has an [MSRV] of 1.92.

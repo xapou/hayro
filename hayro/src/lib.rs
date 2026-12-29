@@ -81,6 +81,7 @@ pub(crate) struct GlobalState {
     aliasing_threshold: Option<u8>,
     hinting: bool,
     glyph_caching: bool,
+    widen_thin_strokes: bool,
 }
 
 impl GlobalState {
@@ -95,6 +96,7 @@ impl GlobalState {
             aliasing_threshold: settings.aliasing_threshold,
             hinting: settings.hinting,
             glyph_caching: settings.glyph_caching,
+            widen_thin_strokes: settings.widen_thin_strokes,
         }
     }
 }
@@ -228,6 +230,8 @@ pub struct RenderSettings {
     pub hinting: bool,
     /// Whether rasterized glyphs should be cached and reused.
     pub glyph_caching: bool,
+    /// Whether strokes thinner than a pixel are widened to a minimum width.
+    pub widen_thin_strokes: bool,
 }
 
 impl Default for RenderSettings {
@@ -237,6 +241,7 @@ impl Default for RenderSettings {
             aliasing_threshold: None,
             hinting: true,
             glyph_caching: true,
+            widen_thin_strokes: true,
         }
     }
 }
